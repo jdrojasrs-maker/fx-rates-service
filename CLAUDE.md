@@ -48,3 +48,15 @@ docker-compose.yml          api + sqlserver  (run: docker compose up)
 - Keep it lightweight: one spec file, no Spec Kit cycle.
 - The goal is interview prep (Mon 2026-12-07): favor clear, explainable code over cleverness; be ready to explain each piece (DI lifetimes, IHttpClientFactory/Polly, IOptionsMonitor, optimistic concurrency, BackgroundService, ProblemDetails).
 - Acceptance criteria are in `SPEC.md` §7; stretch: integration test for criterion 7 (two clients confirming with same version → 200 + 409).
+
+## How we work
+- Claude writes the code, one piece at a time, following the order in SPEC.md §10.
+- Before writing each piece, Claude says in 2–3 lines what it will build and why.
+- After each piece, Claude explains the key decisions (in Spanish) and asks me
+  1–2 interview-style questions about it before moving on. Wait for my answer.
+- I review every change; small commits, one per piece, only after I approve.
+- For interview topics (DI scope in RatesRefresher, typed client + resilience,
+  IOptionsMonitor, rowversion → 409, IExceptionHandler), give a short model answer
+  in English I can practice out loud.
+- Keep code simple and explainable; no extra layers or libraries beyond the spec.
+- Honest corrections, no sugar-coating. Conversation in Spanish; code and docs in English.
